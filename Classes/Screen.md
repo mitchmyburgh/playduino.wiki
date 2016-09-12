@@ -1,76 +1,176 @@
 # Screen Class
 
+## Connecting a screen
+
+Connect the screen as shown in this image:
+
+![Button](img/circuitDiagram.png "Connecting the button")
+
 ## Instance Variables
 
 ```c++
-int x; // the x position of the powerup
-int y; // the y position of the powerup
+//Pin connected to ST_CP of 74HC595
+int latchPin;
+//Pin connected to SH_CP of 74HC595
+int clockPin;
+//Pin connected to DS of 74HC595
+int dataPin;
+int mapping[16] = {/*columns*/15,14,10,2,9,4,5,12,/*rows*/8,13,0,11,7,1,6,3};
+int smileMatrix[8][8] = {
+  {1,0,0,0,0,0,0,0},
+  {0,0,1,0,0,1,0,0},
+  {0,0,1,0,0,1,0,0},
+  {0,0,1,0,0,1,0,0},
+  {1,0,0,0,0,0,0,1},
+  {0,1,0,0,0,0,1,0},
+  {0,0,1,1,1,1,0,0},
+  {0,0,0,0,0,0,0,0}
+};
+
+
+int blankMatrix[8][8] = {
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0}
+};
+int testMatrix[8][8] = {
+  {1,1,1,1,1,1,1,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,1,1,1,1,1,1,1}
+};
+
+int anim1Matrix[8][8] = {
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,1,1,0,0,0},
+  {0,0,0,1,1,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0}
+};
+
+int anim2Matrix[8][8] = {
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,1,1,1,1,0,0},
+  {0,0,1,0,0,1,0,0},
+  {0,0,1,0,0,1,0,0},
+  {0,0,1,1,1,1,0,0},
+  {0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0}
+};
+
+int anim3Matrix[8][8] = {
+  {0,0,0,0,0,0,0,0},
+  {0,1,1,1,1,1,1,0},
+  {0,1,0,0,0,0,1,0},
+  {0,1,0,0,0,0,1,0},
+  {0,1,0,0,0,0,1,0},
+  {0,1,0,0,0,0,1,0},
+  {0,1,1,1,1,1,1,0},
+  {0,0,0,0,0,0,0,0}
+};
+
+int anim4Matrix[8][8] = {
+  {1,1,1,1,1,1,1,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,0,0,0,0,0,0,1},
+  {1,1,1,1,1,1,1,1}
+};
+bool animOn;
 ```
 
 ## Methods
 
-### Constructor
-
+### Private Methods
 ```c++
-Powerup(int x_ = 0, int y_ = 0);
+int * convertArrayAndDraw(int data[16]);
+void shiftOutArray(int myDataPin, int myClockPin, int* writeData);
 ```
 
-Creates a new powerup object at `(x_, y_)`.
+### Public Methods
 
-### Check Collision
-
-```c++
-bool checkCollision(int checkX, int checkY);
-```
-
-Check collision with Powerup and point.
-
-### Get X
+#### Constructor
 
 ```c++
-int getX();
+Screen(int latchPin_ = 8, int clockPin_ = 12, int dataPin = 11);
 ```
-Get the x position of the Powerup.
 
-### Get Y
+Creates a new Screen object.
+
+### Play Animation
 
 ```c++
-int getY();
+void playAnimation();
 ```
-Get the y position of the Powerup.
 
-### Delete
+Play the animation.
+
+### Loop
 
 ```c++
-~Powerup();
+void loop();
 ```
-Delete the powerup
+Loop the screen - displays the animation if necessary.
+
+### Draw Matrix
+
+```c++
+void drawMatrix(int matrix[8][8], int displayTime = 1);
+```
+Draw a matrix to the screen, for displayTime.
+
+### Draw Point
+
+```c++
+void drawPoint(int x, int y);
+```
+
+Draw a point at `(x,y)`. Multiple calls to this function can be used to produce and image.
+
+### Check if the animation is running
+```c++
+bool animationOn();
+```
+returns `animOn`;
 
 ## Usage
 
-The Powerup class can be used as follows
+The Screen class can be used as follows
 
 ```c
 // import
-#include "Powerup.h"
+#include "Screen.h"
 
 // variables
-Powerup* pup;
+Screen* screen;
 
 // setup function
 void setup() {
   Serial.begin(9600); // serial is for outputting to the console
-  randomSeed(analogRead(0)); // intitilise the random number generator
-  pup = new Powerup((int)floor(random(8)), (int)floor(random(8))); // initialise the powerup
+  screen = new Screen(); // initialise the powerup
 }
 
 // loop function
 void loop() {
-  Serial.println(pup->getX());
-  Serial.println(pup->getY());
-  if (pup->checkCollision(0,0)) {
-    delete pup;
-    pup = new Powerup((int)floor(random(8)), (int)floor(random(8)));
+  screen->loop();
+  if (!screen->animationOn()) {
+    screen-> drawPoint(3, 5);
   }
 }
 ```
@@ -81,24 +181,109 @@ void loop() {
 
 ```c++
 /*
- * Powerup header file
- * The powerup is an object that can be picked up but not moved
+ * Screen header file
+ * Handles screen related functions
  */
-#ifndef Powerup_h // preprocessor commands to ensure
-#define Powerup_h // single import of header and code file
+#ifndef Screen_h // preprocessor commands to ensure
+#define Screen_h // single import of header and code file
 #include "Arduino.h" // include arduino functions
 
-class Powerup
+class Screen
 {
   private:
-      int x; // the x position of the powerup
-      int y; // the y position of the powerup
-   public:
-      Powerup(int x_ = 0, int y_ = 0);
-      bool checkCollision(int checkX, int checkY);
-      int getX();
-      int getY();
-      ~Powerup();
+    //Pin connected to ST_CP of 74HC595
+    int latchPin;
+    //Pin connected to SH_CP of 74HC595
+    int clockPin;
+    //Pin connected to DS of 74HC595
+    int dataPin;
+    int mapping[16] = {/*columns*/15,14,10,2,9,4,5,12,/*rows*/8,13,0,11,7,1,6,3};
+    int smileMatrix[8][8] = {
+      {1,0,0,0,0,0,0,0},
+      {0,0,1,0,0,1,0,0},
+      {0,0,1,0,0,1,0,0},
+      {0,0,1,0,0,1,0,0},
+      {1,0,0,0,0,0,0,1},
+      {0,1,0,0,0,0,1,0},
+      {0,0,1,1,1,1,0,0},
+      {0,0,0,0,0,0,0,0}
+    };
+
+
+    int blankMatrix[8][8] = {
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0}
+    };
+    int testMatrix[8][8] = {
+      {1,1,1,1,1,1,1,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,1,1,1,1,1,1,1}
+    };
+
+    int anim1Matrix[8][8] = {
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,1,1,0,0,0},
+      {0,0,0,1,1,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0}
+    };
+
+    int anim2Matrix[8][8] = {
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,1,1,1,1,0,0},
+      {0,0,1,0,0,1,0,0},
+      {0,0,1,0,0,1,0,0},
+      {0,0,1,1,1,1,0,0},
+      {0,0,0,0,0,0,0,0},
+      {0,0,0,0,0,0,0,0}
+    };
+
+    int anim3Matrix[8][8] = {
+      {0,0,0,0,0,0,0,0},
+      {0,1,1,1,1,1,1,0},
+      {0,1,0,0,0,0,1,0},
+      {0,1,0,0,0,0,1,0},
+      {0,1,0,0,0,0,1,0},
+      {0,1,0,0,0,0,1,0},
+      {0,1,1,1,1,1,1,0},
+      {0,0,0,0,0,0,0,0}
+    };
+
+    int anim4Matrix[8][8] = {
+      {1,1,1,1,1,1,1,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,0,0,0,0,0,0,1},
+      {1,1,1,1,1,1,1,1}
+    };
+    bool animOn;
+    int * convertArrayAndDraw(int data[16]);
+    void shiftOutArray(int myDataPin, int myClockPin, int* writeData);
+  public:
+    Screen(int latchPin_ = 8, int clockPin_ = 12, int dataPin = 11);
+    void playAnimation();
+    void loop();
+    void drawMatrix(int matrix[8][8], int displayTime = 1);
+    void drawPoint(int x, int y);
+    bool animationOn();
 };
 #endif
 ```
@@ -107,52 +292,164 @@ class Powerup
 
 ```c++
 /**
- * Powerup class
- * The entity can be used to represent a player or enemy - anything that moves independently
+ * Screen class
+ * Handles screen related functions
  */
- #include "Powerup.h"
+ #include "Screen.h"
  #include "Arduino.h"
+ #include "lib/elapsedMillis/elapsedMillis.h"
+
+ elapsedMillis timeElapsedScreen; // timer
 
 /**
  * Constructor
  * int x_ - the x position of the entity
  * int y_ - the y position of the entity
+ * int screenWidth_ - the number of pixels in the screen's width
+ * int screenHeight_ - the number of pixels in the screen's height
  */
-Powerup::Powerup(int x_, int y_) {
-  x = x_;
-  y = y_;
+Screen::Screen(int latchPin_, int clockPin_, int dataPin_) {
+  latchPin = latchPin_;
+  clockPin = clockPin_;
+  dataPin = dataPin_;
+  animOn = true;
+  pinMode(latchPin, OUTPUT);
+}
+/**
+ * Play the default animation
+ */
+void Screen::playAnimation() {
+  animOn = true;
+}
+
+bool Screen::animationOn() {
+  return animOn;
 }
 
 /**
- * checkCollision for point with entity
- * int checkX - x value of point to checkX
- * int checkY - the y vlaue of point to checkY
- * return bool - does the point collide with entity
+ * Loop for the screen - should be called from the main Arduino loop
  */
-bool Powerup::checkCollision(int checkX, int checkY) {
-  return (checkX == x && checkY == y);
+void Screen::loop() {
+  if (animOn){
+    //drawMatrix(smileMatrix, 400);
+    drawMatrix(blankMatrix, 400);
+    drawMatrix(anim1Matrix, 400);
+    drawMatrix(anim2Matrix, 400);
+    drawMatrix(anim3Matrix, 400);
+    drawMatrix(anim4Matrix, 400);
+    drawMatrix(anim3Matrix, 400);
+    drawMatrix(anim2Matrix, 400);
+    drawMatrix(anim1Matrix, 400);
+    drawMatrix(blankMatrix, 400);
+    animOn = false;
+    //gameOn = true;
+  }
 }
 
 /**
- * getX - returns the x value of the entity
- * return int x
+ * Draw a matrix
+ * int matrix[8][8] - 8x8 matrix representing the pixels to display
+ * int displayTime - how long to display the matrix for
  */
-int Powerup::getX() {
-  return x;
+void Screen::drawMatrix(int matrix[8][8], int displayTime) {
+  timeElapsedScreen = 0;
+  while(timeElapsedScreen < displayTime){
+    int writeData[] = {/*columns*/0,0,0,0,0,0,0,0,/*rows*/0,0,0,0,0,0,0,0};
+    for (int i = 0; i < 8; i++){
+      for (int j = 0; j < 16; j++){
+        writeData[j] = 0;
+      }
+      for (int j = 0; j < 8; j++){
+        if (matrix[j][i] == 1) {
+          writeData[i+8] = 1;
+          writeData[j] = 0;
+        } else {
+          writeData[j] = 1;
+        }
+      }
+      /*for (int j = 0; j < 16; j++){
+          Serial.println(writeData[j]);
+      }*/
+      convertArrayAndDraw(writeData);
+    }
+  }
+  timeElapsedScreen = 0;
 }
 
 /**
- * getY - returns the y value of the entity
- * return int y
+ * Draw point on the screen - successive calls can be used to create an image
+ * int x - the x coordinate of the point
+ * int y - the y coordinate of the point
  */
-int Powerup::getY() {
-  return y;
+void Screen::drawPoint(int x, int y) {
+  int writeData[] = {/*columns*/0,0,0,0,0,0,0,0,/*rows*/0,0,0,0,0,0,0,0};
+  // intersection of on off column and on row will switch the light on
+    for (int i = 0; i < 8; i++){
+      if (y == i) {
+        writeData[i] = 0;
+      } else {
+        writeData[i] = 1;
+      }
+      if (x == i) {
+        writeData[i+8] = 1;
+      } else {
+        writeData[i+8] = 0;
+      }
+    }
+    convertArrayAndDraw(writeData);
+    delay(1);
 }
 
 /**
- * Destroy the powerup
+ * Converts an array of points to the mapping used by the screen's pins
+ * where data[0] to data[7] represents the rows 0 to 7
+ * and data[8] to data[15] represents teh columns 0 to 7
+ * int data[16] - the array of rows and columns and their off and on states
  */
-Powerup::~Powerup() {
+int * Screen::convertArrayAndDraw(int data[16]) {
+  int drawData[] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
+  for (int i = 0; i < 16; i++) {
+      drawData[mapping[i]] = data[i];
+  }
+  digitalWrite(latchPin, 0);
+  shiftOutArray(dataPin, clockPin, drawData);
+  digitalWrite(latchPin, 1);
+  delay(1);
+}
 
+/**
+ * Writes an array pointer to the screen, must be converted by convertArray First
+ * int myDataPin - the data pin for the shift register
+ * int myClockPin - the clock pin for the shift register
+ * int * writeData - the converted data showing the rows and columns to write to
+ */
+void Screen::shiftOutArray(int myDataPin, int myClockPin, int* writeData) {
+  // This shifts 8 bits out MSB first,
+  //on the rising edge of the clock,
+  //clock idles low
+
+  //internal function setup
+  int i=0;
+  pinMode(myClockPin, OUTPUT);
+  pinMode(myDataPin, OUTPUT);
+
+  //clear everything out just in case to
+  //prepare shift register for bit shifting
+  digitalWrite(myDataPin, 0);
+  digitalWrite(myClockPin, 0);
+
+  for (i=0; i<16; i++)  {
+    digitalWrite(myClockPin, 0);
+
+    //Sets the pin to HIGH or LOW depending on pinState
+    digitalWrite(myDataPin, *(writeData+i));
+    //register shifts bits on upstroke of clock pin
+    digitalWrite(myClockPin, 1);
+    //zero the data pin after shift to prevent bleed through
+    digitalWrite(myDataPin, 0);
+  }
+
+  //stop shifting
+  digitalWrite(myClockPin, 0);
 }
 ```
