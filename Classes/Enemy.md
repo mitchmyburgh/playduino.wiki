@@ -1,5 +1,7 @@
 # Enemy Class
 
+The enemy inherits many methods from [Entity](https://github.com/mitchmyburgh/playduino/wiki/Entity).
+
 ## Instance Variables
 
 ```c++
@@ -7,6 +9,10 @@
 ```
 
 ## Methods
+
+```c++
+// Enemy has the same methods as Entity
+```
 
 ### Constructor
 
@@ -26,7 +32,7 @@ Move the enemy. This differs from the `move` function of [Entity](https://github
 
 ## Usage
 
-The Button class can be used as follows
+The Enemy class can be used as follows
 
 ```c
 // import
@@ -44,9 +50,12 @@ void setup() {
 
 // loop function
 void loop() {
-  Serial.println(enemy.getX());
-  Serial.println(enemy.getY());
-  enemy.move(1, 1);
+  Serial.println(enemy->getX());
+  Serial.println(enemy->getY());
+  enemy->move(1, 1);
+  if (enemy->checkCollision(0,0)) {
+    Serial.println("collision");
+  }
 }
 ```
 
