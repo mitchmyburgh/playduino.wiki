@@ -48,9 +48,9 @@ bool isPressedOnce();
 ```
 Returns `pressedOnce`, indicating if the button has been tapped.
 
-## Implementation
+## Usage
 
-The Button class can be implemented as follows
+The Button class can be used as follows
 
 ```c
 // import
@@ -74,5 +74,92 @@ void loop() {
   if (button->isPressed()) {
     Serial.println("Button down");
   }
+}
+```
+
+## Implementation
+
+### Header file
+
+```c++
+/*
+ * Button header file
+ * The button
+ */
+#ifndef Button_h // preprocessor commands to ensure
+#define Button_h // single import of header and code file
+#include "Arduino.h" // include arduino functions
+
+class Button
+{
+   private:
+     int buttonPin // the pin the button is connected to
+     bool pressedOnce; // is true when only immediately after the button has been pressed down after relese
+     bool pressed; // is the button currently down
+     bool buttonPressed = false; //internal variable for dealing with pressedOnce
+   public:
+      Button(int buttonPin_ = 0);
+      void loop();
+      bool isPressed();
+      bool isPressedOnce();
+};
+#endif
+```
+
+### Class File
+
+```c++
+/*
+ * Button class file
+ * The button
+ */
+ #include "Button.h"
+ #include "Arduino.h"
+
+/**
+ * Constructor
+ * int buttonPin_ - the Pin that the button is connected to
+ */
+Button::Button(int buttonPin_) {
+  buttonPin = buttonPin_;
+  pressed = false;
+  pressedOnce = false;
+  pinMode(buttonPin, INPUT);
+}
+
+/**
+ * Loop code for the button - must be places in the arduino loop
+ */
+void Button::loop() {
+  if (digitalRead(buttonPin) == HIGH){ //button pressed
+    pressed = true; // button is down
+    pressedOnce = false; // this is false because the button is being held down
+    if (!buttonPressed) { //if they button is being pressed for the first time we want to know that
+      pressedOnce = true;
+      buttonPressed = true;
+    }
+  } else {
+    pressed = false; // button has been released
+    if (buttonPressed) { // button has been released
+      buttonPressed = false;
+      pressedOnce = false;
+    }
+  }
+}
+
+/**
+ * Returns if the button is currently being pressed
+ * bool pressed - is the button being pressed
+ */
+bool Button::isPressed() {
+  return pressed;
+}
+
+/**
+ * Returns if the button is currently being pressed for the first time after being released
+ * bool pressed - is the button being pressed
+ */
+bool Button::isPressedOnce() {
+  return pressedOnce;
 }
 ```
