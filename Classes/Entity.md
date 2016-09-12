@@ -17,7 +17,7 @@ int screenHeight; // the screen height in pixels
 Entity(int x_ = 0, int y_ = 0, int screenWidth_ = 8, int screenHeight_ = 8);
 ```
 
-Creates a new enemy object at `(x_, y_)` with screen size `screenWidth_ x screenHeight_`
+Creates a new entity object at `(x_, y_)` with screen size `screenWidth_ x screenHeight_`.
 
 ### Move
 
