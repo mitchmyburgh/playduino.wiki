@@ -1,10 +1,12 @@
 # Screen Class
 
+Note the screen is zero indexed with the origin in the top left corner.
+
 ## Connecting a screen
 
 Connect the screen as shown in this image:
 
-![Button](img/circuitDiagram.png "Connecting the button")
+![Screen](img/circuitDiagram.png "Connecting the Screen")
 
 ## Instance Variables
 
@@ -113,7 +115,7 @@ Screen(int latchPin_ = 8, int clockPin_ = 12, int dataPin = 11);
 
 Creates a new Screen object.
 
-### Play Animation
+#### Play Animation
 
 ```c++
 void playAnimation();
@@ -121,7 +123,7 @@ void playAnimation();
 
 Play the animation.
 
-### Loop
+#### Loop
 
 ```c++
 void loop();
@@ -135,7 +137,7 @@ void drawMatrix(int matrix[8][8], int displayTime = 1);
 ```
 Draw a matrix to the screen, for displayTime.
 
-### Draw Point
+#### Draw Point
 
 ```c++
 void drawPoint(int x, int y);
@@ -143,7 +145,7 @@ void drawPoint(int x, int y);
 
 Draw a point at `(x,y)`. Multiple calls to this function can be used to produce and image.
 
-### Check if the animation is running
+#### Check if the animation is running
 ```c++
 bool animationOn();
 ```
