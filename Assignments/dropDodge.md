@@ -39,15 +39,25 @@ The Arduino IDE, with a small "Hello World" program, is shown below:
 The first step is to select `Tools>Port` and choose the correct port for the Arduino.
 
 The parts of the IDE are:
+
 1. Verify Code: Checks your code for errors
+
 2. Run Code: compiles and runs your code on the connected Arduino
+
 3. New: creates a new sketch
+
 4. Open: opens a previously saved sketch
+
 5. Save: save the sketch
+
 6. The setup function: this function is run once and is used for setting up variables
+
 7. The loop function: this function is looped over continuously and shoudl contain your main application code.
+
 8. `Serial.begin(9600);`: this allows you to make use of print statements, which can be viewed by selecting `Tools>Serial Monitor`
+
 8. `Serial.println("Hello world");`: this is a print statement in the Arduino Programming language
+
 
 ## C Primer
 
@@ -194,10 +204,14 @@ void loop () {
 ```
 
 In order for this game to work do the following:
+
 1. Create a player of type `Entity` and place it at the bottom of the screen
 
 2. Create 2 `Button` objects for moving left and right. Set their pins to 6 and 4
 
 3. Move the player with the buttons, try `isPressed` and `isPressedOnce` and see which one works better
-4. Create 8 random enemies and have them move one pixel down every second
+
+4. Create 8 randomly positioned `Enemy` objects and have them move one pixel down every second. Position them randomly with a positive x < 8 and a negative y.
+
 5. Check for collisions with the player and the enemies. If there is a collision reset the game and play the animation.
+
