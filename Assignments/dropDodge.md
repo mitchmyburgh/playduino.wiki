@@ -147,11 +147,11 @@ Note the use of * after the class name (`Buttton*`) and the use of `->` instead 
 
 Construct an array as follows:
 ```c
-Button buttons[4];
+Button *buttons[4];
 ```
 creates an array of 4 buttons. The buttons can be access as follows:
 ```c
-buttons[0].isPressedOnce();
+buttons[0]->isPressedOnce();
 ```
 
 ## Random
@@ -214,4 +214,3 @@ In order for this game to work do the following:
 4. Create 8 randomly positioned `Enemy` objects and have them move one pixel down every second. Position them randomly with a positive x < 8 and a negative y.
 
 5. Check for collisions with the player and the enemies. If there is a collision reset the game and play the animation.
-
