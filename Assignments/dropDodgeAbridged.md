@@ -170,6 +170,8 @@ This chooses a random float from 0 to 8 (including 0 and not including 8), round
 
 ## Assignment
 
+Please complete the Questionairre at [https://goo.gl/forms/K2KLpF7VQ8qxaVFl2](https://goo.gl/forms/K2KLpF7VQ8qxaVFl2) before and after completeing this assignment.
+
 The goal of this assignment is build the dropDodge Game.
 
 You can access the documentation for the classes at [https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation](https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation)
