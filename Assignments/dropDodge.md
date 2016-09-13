@@ -195,7 +195,9 @@ void loop () {
 
 In order for this game to work do the following:
 1. Create a player of type `Entity` and place it at the bottom of the screen
+
 2. Create 2 `Button` objects for moving left and right. Set their pins to 6 and 4
+
 3. Move the player with the buttons, try `isPressed` and `isPressedOnce` and see which one works better
 4. Create 8 random enemies and have them move one pixel down every second
 5. Check for collisions with the player and the enemies. If there is a collision reset the game and play the animation.
