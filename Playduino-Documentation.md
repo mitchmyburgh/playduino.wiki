@@ -21,8 +21,10 @@ The Powerup class alows you to create powerup objects, powerups cannot move but 
 
 The Screen class provides all the methods necessary for working with the screen
 
-## [Snake](https://github.com/mitchmyburgh/playduino/wiki/Snake)\
+## [Snake](https://github.com/mitchmyburgh/playduino/wiki/Snake)
 
 The Snake method is specific for building a snake game and provides a linked list representing the snake.
 
 # Assignment Briefs
+
+## [Drop Dodge](https://github.com/mitchmyburgh/playduino/wiki/dropDodge)
