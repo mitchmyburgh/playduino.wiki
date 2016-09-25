@@ -28,7 +28,7 @@ Creates a new snake object at `x_`, `y_`.
 void move(int moveX = 0, int moveY = 0);
 ```
 
-Move the Snake such that its new position of its head is `(x + moveX, y + moveY)`, and all other snake nodes are moved by the previous movement of the node above them. Wraps around the screen.
+Move the Snake such that its new position of its head is `(x + moveX, y + moveY)`, and all other snake nodes are moved by the previous movement of the node above them. If `moveX` and `moveY` are both 0 then teh snake moves in its current direction. Wraps around the screen.
 
 ### Add node
 ```c++

@@ -217,3 +217,5 @@ In order for this game to work do the following:
 4. Create 8 randomly positioned `Enemy` objects and have them move one pixel down every second. Position them randomly with a positive x < 8 and a negative y.
 
 5. Check for collisions with the player and the enemies. If there is a collision reset the game and play the animation.
+
+6. Add a score and print it to the console.

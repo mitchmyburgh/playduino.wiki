@@ -30,3 +30,7 @@ The Snake method is specific for building a snake game and provides a linked lis
 ## [Drop Dodge](https://github.com/mitchmyburgh/playduino/wiki/dropDodge)
 
 ## [Drop Dodge Abridged](https://github.com/mitchmyburgh/playduino/wiki/dropDodgeAbridged)
+
+## [Snake](https://github.com/mitchmyburgh/playduino/wiki/snake)
+
+## [Snake Abridged](https://github.com/mitchmyburgh/playduino/wiki/snake)
