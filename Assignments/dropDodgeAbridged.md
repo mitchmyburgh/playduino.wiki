@@ -186,7 +186,6 @@ And are provided with the following skeleton code:
 #include "Entity.h"
 #include "Enemy.h"
 #include "Button.h"
-#include "Snake.h"
 #include "lib/elapsedMillis/elapsedMillis.h"
 
 // variables
@@ -194,11 +193,12 @@ Screen* screen;
 Entity* player;
 Button* leftButton;
 Button* rightButton;
-Snake* snake;
 
 Enemy *enemies[8];
 
 elapsedMillis timeElapsed;
+
+int score = 0;
 
 // setup function
 void setup() {
@@ -237,12 +237,17 @@ void loop() {
         for (int i = 0; i < 8; i++) {
           enemies[i] = new Enemy((int)floor(random(8)), (int)(-1*floor(random(8))));
         }
+        Serial.println("Well done! You scored:");
+        Serial.println(score);
+        score = 0;
         //? reset the player's position
         screen->playAnimation();
+        break;
       }
     }
     // fires every second
     if (timeElapsed > 1000){
+      score++;
       //? move the enemies
       timeElapsed = 0;
     }

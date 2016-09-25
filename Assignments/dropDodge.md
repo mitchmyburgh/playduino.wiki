@@ -38,6 +38,8 @@ The Arduino IDE, with a small "Hello World" program, is shown below:
 
 The first step is to select `Tools>Port` and choose the correct port for the Arduino.
 
+Note that Arduino programming refers to a program as a sketch.
+
 The parts of the IDE are:
 
 1. Verify Code: Checks your code for errors
@@ -127,7 +129,7 @@ Button* button;
 // setup function
 void setup() {
   Serial.begin(9600); // serial is for outputting to the console
-  button = new Button(2); // initialise the button
+  button = new Button(2); // initialise the button connected to pin 2
 }
 
 // loop function
