@@ -171,7 +171,6 @@ You can then get an int from 0 to 8 (including 0 and not including 8) using:
 This chooses a random float from 0 to 8 (including 0 and not including 8), rounds it down and casts it to an int.
 
 ## Assignment
-
 The goal of this assignment is build the dropDodge Game.
 
 You can access the documentation for the classes at [https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation](https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation)
