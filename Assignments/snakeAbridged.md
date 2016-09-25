@@ -181,47 +181,102 @@ And are provided with the following skeleton code:
 
 ```c
 //imports
+#include "Snake.h"
 #include "Screen.h"
+#include "Button.h"
+#include "Powerup.h"
 #include "lib/elapsedMillis/elapsedMillis.h"
 
-// variables
+//variables
+Snake* snake;
 Screen* screen;
+
+Button* upButton;
+Button* downButton;
+Button* leftButton;
+Button* rightButton;
+
+Powerup* powerup;
+
 elapsedMillis timeElapsed;
 
-// setup function
-void setup () {
-  screen = new Screen();
+int score = 0;
+
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(9600);
+  screen = new Screen(); //initialise the screen
+  upButton = new Button(7); //initialise the up button on pin 7
+  downButton = new Button(6); //initialise the down button on pin 7
+  leftButton = new Button(5); //initialise the left button on pin 5
+  rightButton = new Button(4); //initialise the right button on pin 4
+  randomSeed(analogRead(0)); //initialise random
+  powerup = new Powerup((int)floor(random(8)), (int)floor(random(8))); //create the powerup at a ranom position
+  //? create the snake
 }
 
-// loop function
-void loop () {
-  screen->loop();
-  if (!screen->animationOn()){
-    //put main code here
+void loop() {
+  // put your main code here, to run repeatedly:
+  screen->loop(); //loop the screen
+  if(!screen->animationOn()) { //while the animation is not running - play the game
+    // loop the buttons
+    upButton->loop();
+    downButton->loop();
+    leftButton->loop();
+    rightButton->loop();
+    //handle button presses
+    if (upButton->isPressedOnce()) {
+      //? move the snake
+    }
+    if (downButton->isPressedOnce()) {
+      //? move the snake
+    }
+    if (leftButton->isPressedOnce()) {
+      //? move the snake
+    }
+    if (rightButton->isPressedOnce()) {
+      //? move the snake
+    }
+    //? draw the powerup
+    //draw the snake
+    Snake* currentNode = snake;
+    do{
+     screen->drawPoint(currentNode->getNode()->getX(), currentNode->getNode()->getY());
+     currentNode = currentNode->getNext();
+    } while (currentNode != NULL);
+    //move the snake so it moves without pressing buttons
     if (timeElapsed > 500){
-      // code will fire here every second (500 milliseconds)
+      snake->move();
       timeElapsed = 0;
+    }
+    // check collision and end game
+    if (snake->checkCollision()){
+      Serial.println("Well done! You scored:");
+      Serial.println(score);
+      //? reset the snake
+      powerup = new Powerup((int)floor(random(8)), (int)floor(random(8))); //reset the powerup
+      screen->playAnimation(); // play the animation
+    }
+    //check collision with powerup
+    if (powerup->checkCollision(snake->getNode()->getX(), snake->getNode()->getY())){
+      //? add a node to the snake
+      //? randomly place a new powerup
+      score++;
     }
   }
 }
 ```
 
-In order for this game to work do the following:
+In order for this game to work do the following (fill in the code after the `//?` comments):
 
-1. Create a snake of type `Snake` and place it at the bottom of the screen
+1. Create the snake of type `Snake` and add it anywhere on the screen
 
-2. Create 4 `Button` objects for moving left (pin 5), right (pin 4), up (pin 7) and down (pin 6).
+2. Move the snake with the buttons
 
-3. Create a power up at a random position on the screen and draw it to the screen in `loop()`.
+3. Draw the powerup on the screen
 
-3. Move the snake with the buttons, try `isPressed` and `isPressedOnce` and see which one works better. Remember to use `Button->loop()`
+4. Reset the snake on collision
 
-4. Draw the snake to the screen (requires knowledge of linked lists).
+5. Add a node to the snake if it collides with a power up
 
-5. Move the snake every 500 milliseconds
-
-6. Check collision of the snake with itself and reset the game and play the animation if there is a collision. 
-
-7. check collision of the snake with the power up and add a node.
-
-8. Add a score and print it to the console.
+6. Create a new powerup at a random position after the snake has 'eaten' it.
