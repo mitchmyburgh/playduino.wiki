@@ -2,6 +2,8 @@
 
 Drop Dodge is a game where you dodge dropping objects. If you hit one you loose.
 
+The final game can be seen [here](https://www.youtube.com/watch?v=hP1w8Cg4eYU)
+
 ## Arduino Primer
 
 You will have an Arduino board setup as follows:
