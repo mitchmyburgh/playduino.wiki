@@ -4,6 +4,10 @@ Drop Dodge is a game where you dodge dropping objects. If you hit one you loose.
 
 The final game can be seen [here](https://www.youtube.com/watch?v=hP1w8Cg4eYU)
 
+## What is an Arduino?
+
+An Arduino is a microcontroller used by hobbyists, designers an students to prototype and build hardware designs. It can be used with a variety of hardware modules to build devices such as game consoles and Internet of Things devices.
+
 ## Arduino Primer
 
 You will have an Arduino board setup as follows:
@@ -176,9 +180,21 @@ This chooses a random float from 0 to 8 (including 0 and not including 8), round
 
 Please complete the Questionairre at [https://goo.gl/forms/K2KLpF7VQ8qxaVFl2](https://goo.gl/forms/K2KLpF7VQ8qxaVFl2) before and after completeing this assignment.
 
-The goal of this assignment is build the dropDodge Game.
+The goal of this assignment is build the dropDodge Game, while teaching programming concepts.
 
 You can access the documentation for the classes at [https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation](https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation)
+
+In order for this game to work do the following (fill in the code after the `//?` comments) (you can compile and run the code after each step):
+
+1. Create a player of type `Entity` and place it at the bottom of the screen
+
+3. Move the player with the buttons.
+
+4. Draw the enemies to the screen using the `Screen` class.
+
+5. Move the enemies down one pixel every 1 second
+
+6. Reset the player's position when the game ends.
 
 And are provided with the following skeleton code:
 
@@ -228,13 +244,16 @@ void loop() {
     rightButton->loop();
     if (leftButton->isPressedOnce()) {
       //? move the player
+
     }
     if (rightButton->isPressedOnce()) {
       //? move the player
+
     }
     screen->drawPoint(player->getX(), player->getY());
     for (int i = 0; i < 8; i++) {
       //? draw the enemies
+
       if (player->checkCollision(enemies[i]->getX(), enemies[i]->getY())){ // game ends
         for (int i = 0; i < 8; i++) {
           enemies[i] = new Enemy((int)floor(random(8)), (int)(-1*floor(random(8))));
@@ -243,6 +262,7 @@ void loop() {
         Serial.println(score);
         score = 0;
         //? reset the player's position
+
         screen->playAnimation();
         break;
       }
@@ -251,20 +271,9 @@ void loop() {
     if (timeElapsed > 1000){
       score++;
       //? move the enemies
+
       timeElapsed = 0;
     }
   }
 }
 ```
-
-In order for this game to work do the following (fill in the code after the `//?` comments):
-
-1. Create a player of type `Entity` and place it at the bottom of the screen
-
-3. Move the player with the buttons.
-
-4. Draw the enemies to the screen
-
-5. Move the enemies every 1 second
-
-6. Reset the player's position when the game ends.

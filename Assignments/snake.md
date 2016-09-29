@@ -4,6 +4,10 @@ An implementation of the classic game, Snake.
 
 The final game can be seen [here](https://www.youtube.com/watch?v=NcnEfSD1Al0)
 
+## What is an Arduino?
+
+An Arduino is a microcontroller used by hobbyists, designers an students to prototype and build hardware designs. It can be used with a variety of hardware modules to build devices such as game consoles and Internet of Things devices.
+
 ## Arduino Primer
 
 You will have an Arduino board setup as follows:
@@ -173,7 +177,7 @@ You can then get an int from 0 to 8 (including 0 and not including 8) using:
 This chooses a random float from 0 to 8 (including 0 and not including 8), rounds it down and casts it to an int.
 
 ## Assignment
-The goal of this assignment is build the dropDodge Game.
+The goal of this assignment is build the dropDodge Game, while teaching programming concepts.
 
 You can access the documentation for the classes at [https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation](https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation)
 
@@ -220,7 +224,7 @@ In order for this game to work do the following:
 
 5. Move the snake every 500 milliseconds
 
-6. Check collision of the snake with itself and reset the game and play the animation if there is a collision. 
+6. Check collision of the snake with itself and reset the game and play the animation if there is a collision.
 
 7. check collision of the snake with the power up and add a node.
 

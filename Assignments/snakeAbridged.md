@@ -4,6 +4,10 @@ An implementation of the classic game, Snake.
 
 The final game can be seen [here](https://www.youtube.com/watch?v=NcnEfSD1Al0)
 
+## What is an Arduino?
+
+An Arduino is a microcontroller used by hobbyists, designers an students to prototype and build hardware designs. It can be used with a variety of hardware modules to build devices such as game consoles and Internet of Things devices.
+
 ## Arduino Primer
 
 You will have an Arduino board setup as follows:
@@ -173,9 +177,23 @@ You can then get an int from 0 to 8 (including 0 and not including 8) using:
 This chooses a random float from 0 to 8 (including 0 and not including 8), rounds it down and casts it to an int.
 
 ## Assignment
-The goal of this assignment is build the dropDodge Game.
+The goal of this assignment is build the dropDodge Game, while teaching programming concepts.
 
 You can access the documentation for the classes at [https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation](https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation)
+
+In order for this game to work do the following (fill in the code after the `//?` comments) (you can compile and run the code after each step):
+
+1. Create the snake of type `Snake` and add it anywhere on the screen
+
+2. Move the snake with the buttons
+
+3. Draw the powerup on the screen using the `Screen` class.
+
+4. Reset the snake on collision
+
+5. Add a node to the snake if it collides with a power up
+
+6. Create a new powerup at a random position after the snake has 'eaten' it.
 
 And are provided with the following skeleton code:
 
@@ -213,6 +231,7 @@ void setup() {
   randomSeed(analogRead(0)); //initialise random
   powerup = new Powerup((int)floor(random(8)), (int)floor(random(8))); //create the powerup at a ranom position
   //? create the snake
+
 }
 
 void loop() {
@@ -227,17 +246,22 @@ void loop() {
     //handle button presses
     if (upButton->isPressedOnce()) {
       //? move the snake
+
     }
     if (downButton->isPressedOnce()) {
       //? move the snake
+
     }
     if (leftButton->isPressedOnce()) {
       //? move the snake
+
     }
     if (rightButton->isPressedOnce()) {
       //? move the snake
+
     }
     //? draw the powerup
+
     //draw the snake
     Snake* currentNode = snake;
     do{
@@ -254,29 +278,18 @@ void loop() {
       Serial.println("Well done! You scored:");
       Serial.println(score);
       //? reset the snake
+
       powerup = new Powerup((int)floor(random(8)), (int)floor(random(8))); //reset the powerup
       screen->playAnimation(); // play the animation
     }
     //check collision with powerup
     if (powerup->checkCollision(snake->getNode()->getX(), snake->getNode()->getY())){
       //? add a node to the snake
+
       //? randomly place a new powerup
+
       score++;
     }
   }
 }
 ```
-
-In order for this game to work do the following (fill in the code after the `//?` comments):
-
-1. Create the snake of type `Snake` and add it anywhere on the screen
-
-2. Move the snake with the buttons
-
-3. Draw the powerup on the screen
-
-4. Reset the snake on collision
-
-5. Add a node to the snake if it collides with a power up
-
-6. Create a new powerup at a random position after the snake has 'eaten' it.
