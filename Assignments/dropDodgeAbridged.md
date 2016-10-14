@@ -2,7 +2,7 @@
 
 Drop Dodge is a game where you dodge dropping objects. If you hit one you loose.
 
-The final game can be seen in teh following Youtube Video
+The final game can be seen in the following Youtube Video
 [![Drop Dodge Video](https://img.youtube.com/vi/hP1w8Cg4eYU/0.jpg)](https://www.youtube.com/watch?v=hP1w8Cg4eYU)
 
 ## Primer

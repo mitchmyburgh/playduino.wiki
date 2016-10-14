@@ -4,6 +4,9 @@ An implementation of the classic game, Snake.
 
 The final game can be seen [here](https://www.youtube.com/watch?v=NcnEfSD1Al0)
 
+The final game can be seen in the following Youtube Video
+[![Snake Video](https://img.youtube.com/vi/NcnEfSD1Al0/0.jpg)](https://www.youtube.com/watch?v=NcnEfSD1Al0)
+
 ## Primer
 
 Please read the following [Primer](https://github.com/mitchmyburgh/playduino/wiki/Primer) before completing the assignment.
