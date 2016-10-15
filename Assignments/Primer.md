@@ -2,7 +2,7 @@
 
 ## What is an Arduino?
 
-An Arduino is a microcontroller used by hobbyists, designers an students to prototype and build hardware designs. It can be used with a variety of hardware modules to build devices such as game consoles and Internet of Things devices.
+An Arduino is a microcontroller used by hobbyists, designers and students to prototype and build hardware designs. It can be used with a variety of hardware modules to build devices such as game consoles and Internet of Things devices.
 
 ## Arduino Primer
 
@@ -56,7 +56,7 @@ The parts of the IDE are:
 
 6. The setup function: this function is run once and is used for setting up variables
 
-7. The loop function: this function is looped over continuously and shoudl contain your main application code.
+7. The loop function: this function is looped over continuously and should contain your main application code.
 
 8. `Serial.begin(9600);`: this allows you to make use of print statements, which can be viewed by selecting `Tools>Serial Monitor`
 
@@ -151,7 +151,7 @@ Note the use of * after the class name (`Buttton*`) and the use of `->` instead 
 
 Construct an array as follows:
 ```c
-Button *buttons[4];
+Button* buttons[4];
 ```
 creates an array of 4 buttons. The buttons can be access as follows:
 ```c

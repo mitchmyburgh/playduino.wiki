@@ -1,5 +1,7 @@
 # Entity Class
 
+The enity is a single pixel object.
+
 ## Instance Variables
 
 ```c++

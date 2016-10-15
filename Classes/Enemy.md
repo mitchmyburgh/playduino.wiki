@@ -1,6 +1,6 @@
 # Enemy Class
 
-The enemy inherits many methods from [Entity](https://github.com/mitchmyburgh/playduino/wiki/Entity).
+The enemy inherits many methods from [Entity](https://github.com/mitchmyburgh/playduino/wiki/Entity). Enemies are one point.
 
 ## Instance Variables
 

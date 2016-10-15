@@ -18,7 +18,7 @@ In order for this game to work do the following (fill in the code after the `//?
 
 1. Create the snake of type [Snake](https://github.com/mitchmyburgh/playduino/wiki/Snake) and add it anywhere on the screen
 
-2. Move the snake with the buttons ([Button](https://github.com/mitchmyburgh/playduino/wiki/Button))
+2. Move the snake with the buttons ([Button](https://github.com/mitchmyburgh/playduino/wiki/Button)), left (x = -1), right (x = +1), up (y = -1) and down (y = +1)
 
 3. Draw the powerup on the screen using the [Screen](https://github.com/mitchmyburgh/playduino/wiki/Screen) class.
 
