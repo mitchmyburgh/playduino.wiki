@@ -21,7 +21,7 @@ In order for this game to work do the following (fill in the code after the `//?
 
 3. Move the player with the buttons ([Button](https://github.com/mitchmyburgh/playduino/wiki/Button)), left (x = -1) and right (x = 1).
 
-4. Draw the enemies to the screen using the [Screen](https://github.com/mitchmyburgh/playduino/wiki/Screen) class.
+4. Draw the enemies to the screen using the [Screen](https://github.com/mitchmyburgh/playduino/wiki/Screen) class, enemies are a single point.
 
 5. Move the enemies down one pixel every 1 second ([Enemy](https://github.com/mitchmyburgh/playduino/wiki/Enemy))
 

@@ -10,13 +10,13 @@ The final game can be seen in the following Youtube Video
 Please read the following [Primer](https://github.com/mitchmyburgh/playduino/wiki/Primer) before completing the assignment.
 
 ## Assignment
-The goal of this assignment is build the dropDodge Game, while teaching programming concepts.
+The goal of this assignment is build the dropDodge Game, while teaching object instantiation and introducing linked lists.
 
 You can access the documentation for the classes at [https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation](https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation)
 
 In order for this game to work do the following (fill in the code after the `//?` comments) (you can compile and run the code after each step):
 
-1. Create the snake of type [Snake](https://github.com/mitchmyburgh/playduino/wiki/Snake) and add it anywhere on the screen
+1. Create the snake of type [Snake](https://github.com/mitchmyburgh/playduino/wiki/SnakeClass) and add it anywhere on the screen
 
 2. Move the snake with the buttons ([Button](https://github.com/mitchmyburgh/playduino/wiki/Button)), left (x = -1), right (x = +1), up (y = -1) and down (y = +1)
 

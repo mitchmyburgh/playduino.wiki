@@ -185,7 +185,7 @@ void setup() {
 void loop() {
   screen->loop();
   if (!screen->animationOn()) {
-    screen-> drawPoint(3, 5);
+    screen->drawPoint(3, 5);
   }
 }
 ```

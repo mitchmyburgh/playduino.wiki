@@ -27,7 +27,7 @@ Creates a new entity object at `(x_, y_)` with screen size `screenWidth_ x scree
 void move(int moveX = 0, int moveY = 0);
 ```
 
-Move the Entity such that its new position is `(x + moveX, y + moveY)`. Wraps around the screen.
+Move the Entity such that its new position is `(x + moveX, y + moveY)`. Wraps around the screen. Relative to current position and takes negative numbers.
 
 ### Check Collision
 

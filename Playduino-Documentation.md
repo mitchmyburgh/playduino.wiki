@@ -7,7 +7,7 @@ The Button class provides access to a connected button along with a number of us
 
 ## [Enemy](https://github.com/mitchmyburgh/playduino/wiki/Enemy)
 
-The Enemy class inherits from the [Entity](https://github.com/mitchmyburgh/playduino/wiki/Entity) class, and provides enemy speciofic methods
+The Enemy class inherits from the [Entity](https://github.com/mitchmyburgh/playduino/wiki/Entity) class, and provides enemy specific methods
 
 ## [Entity](https://github.com/mitchmyburgh/playduino/wiki/Entity)
 
