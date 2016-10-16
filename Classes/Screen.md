@@ -15,11 +15,39 @@ The coordinates of the screen are as follows:
 [0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[7,7]
 ```
 
+The origin is in the top left corner when the buttons are orientated below the screen.
+
 ## Connecting a screen
 
 Connect the screen as shown in this image:
 
 ![Screen](img/circuitDiagram.png "Connecting the Screen")
+
+## Usage
+
+The Screen class can be used as follows
+
+```c
+// import
+#include "Screen.h"
+
+// variables
+Screen* screen;
+
+// setup function
+void setup() {
+  Serial.begin(9600); // serial is for outputting to the console
+  screen = new Screen(); // initialise the powerup
+}
+
+// loop function
+void loop() {
+  screen->loop();
+  if (!screen->animationOn()) {
+    screen->drawPoint(3, 5);
+  }
+}
+```
 
 ## Instance Variables
 
@@ -126,12 +154,24 @@ void shiftOutArray(int myDataPin, int myClockPin, int* writeData);
 Screen(int latchPin_ = 8, int clockPin_ = 12, int dataPin = 11);
 ```
 
+#### Usage
+
+```c++
+Screen* screen = new Screen();
+```
+
 Creates a new Screen object.
 
 #### Play Animation
 
 ```c++
 void playAnimation();
+```
+
+#### Usage
+
+```c++
+screen->playAnimation();
 ```
 
 Play the animation.
@@ -143,12 +183,34 @@ void loop();
 ```
 Loop the screen - displays the animation if necessary.
 
+#### Usage
+
+```c++
+screen->loop();
+```
+
 ### Draw Matrix
 
 ```c++
 void drawMatrix(int matrix[8][8], int displayTime = 1);
 ```
-Draw a matrix to the screen, for displayTime.
+Draw a matrix to the screen, for displayTime in milliseconds.
+
+#### Usage
+
+```c++
+int smileMatrix[8][8] = {
+  {1,0,0,0,0,0,0,0},
+  {0,0,1,0,0,1,0,0},
+  {0,0,1,0,0,1,0,0},
+  {0,0,1,0,0,1,0,0},
+  {1,0,0,0,0,0,0,1},
+  {0,1,0,0,0,0,1,0},
+  {0,0,1,1,1,1,0,0},
+  {0,0,0,0,0,0,0,0}
+};
+sceen->drawMatrix(smileMatrix, 5000); //5 seconds
+```
 
 #### Draw Point
 
@@ -158,35 +220,23 @@ void drawPoint(int x, int y);
 
 Draw a point at `(x,y)`. Multiple calls to this function can be used to produce and image.
 
+#### Usage
+
+```c++
+sceen->drawPoint(1, 1);
+```
+
 #### Check if the animation is running
 ```c++
 bool animationOn();
 ```
 returns `animOn`;
 
-## Usage
+#### Usage
 
-The Screen class can be used as follows
-
-```c
-// import
-#include "Screen.h"
-
-// variables
-Screen* screen;
-
-// setup function
-void setup() {
-  Serial.begin(9600); // serial is for outputting to the console
-  screen = new Screen(); // initialise the powerup
-}
-
-// loop function
-void loop() {
-  screen->loop();
-  if (!screen->animationOn()) {
-    screen->drawPoint(3, 5);
-  }
+```c++
+if (sceen->animationOn()) {
+  Serial.print("Animation Playing");
 }
 ```
 

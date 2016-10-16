@@ -2,89 +2,6 @@
 
 The snake class is a linked list that handles movement and collision checking for the snake
 
-## Instance Variables
-
-```c++
-Entity* node; // each snake has an entity as a node
-Snake* next; // the next snake in the linked list
-int moveX = 0; // the previous x move from propogating down the snake
-int moveY = 0; // teh previous y move for propogation down the snake
-bool collidable = false; // is the current snake allowed to collide with other snakes
-```
-
-## Methods
-
-### Constructor
-
-```c++
-Snake(int x_ = 0, int y_ = 0, int screenWidth_ = 8, int screenHeight_ = 8);
-```
-
-Creates a new snake object at `x_`, `y_`.
-
-### Move
-
-```c++
-void move(int moveX = 0, int moveY = 0);
-```
-
-Move the Snake such that its new position of its head is `(x + moveX, y + moveY)`, and all other snake nodes are moved by the previous movement of the node above them. If `moveX` and `moveY` are both 0 then teh snake moves in its current direction. Wraps around the screen.
-
-### Add node
-```c++
-void addNode();
-```
-Adds a node to the tail of the snake.
-
-### Get Next
-
-```c++
-Snake* getNext();
-```
-
-Get next snake. (next item in linked list)
-
-### Get Node
-```c++
-Entity* getNode();
-```
-Get the current snake's node, which is an entity and handles its own movement and collision detection.
-
-### Add Next
-```c++
-void addNext();
-```
-
-Add a tail to the current snake node. Preference shoudl be given to using `addNode`;
-
-### Check Collision
-
-```c++
-bool checkCollision();
-```
-
-Check collision with Snake and itself.
-
-### Set Collidable
-
-```c++
-void setCollidable(bool col);
-```
-Setting collidable to false means that and collision with this node in `checkCollision()` will be ignored.
-
-### Get Collidable
-
-```c++
-bool getCollidable();
-```
-Get if the snake node is collidable
-
-### Destructor
-
-```c++
-~Snake();
-```
-
 ## Usage
 
 The Entity class can be used as follows
@@ -117,6 +34,150 @@ void loop() {
     Serial.println("Collision");
   }
 }
+```
+
+## Instance Variables
+
+```c++
+Entity* node; // each snake has an entity as a node
+Snake* next; // the next snake in the linked list
+int moveX = 0; // the previous x move from propogating down the snake
+int moveY = 0; // teh previous y move for propogation down the snake
+bool collidable = false; // is the current snake allowed to collide with other snakes
+```
+
+## Methods
+
+### Constructor
+
+```c++
+Snake(int x_ = 0, int y_ = 0, int screenWidth_ = 8, int screenHeight_ = 8);
+```
+
+Creates a new snake object at `x_`, `y_`.
+
+#### Usage
+
+```c++
+Snake* snake = new Snake(1,1);
+```
+
+### Move
+
+```c++
+void move(int moveX = 0, int moveY = 0);
+```
+
+Move the Snake such that its new position of its head is `(x + moveX, y + moveY)`, and all other snake nodes are moved by the previous movement of the node above them. If `moveX` and `moveY` are both 0 then teh snake moves in its current direction. Wraps around the screen.
+
+#### Usage
+
+```c++
+snake->move(1,1);
+```
+
+### Add node
+```c++
+void addNode();
+```
+Adds a node to the tail of the snake.
+
+#### Usage
+
+```c++
+snake->addNode();
+```
+
+### Get Next
+
+```c++
+Snake* getNext();
+```
+
+Get next snake. (next item in linked list)
+
+#### Usage
+
+```c++
+snake->getNext();
+```
+
+### Get Node
+```c++
+Entity* getNode();
+```
+Get the current snake's node, which is an entity and handles its own movement and collision detection.
+
+#### Usage
+
+```c++
+int x = snake->getNext()->getNode()->getX();
+```
+
+
+### Add Next
+```c++
+void addNext();
+```
+
+Add a tail to the current snake node. Preference shoudl be given to using `addNode`.
+
+#### Usage
+
+```c++
+int x = snake->getNext()->addNext();
+```
+
+### Check Collision
+
+```c++
+bool checkCollision();
+```
+
+Check collision with Snake and itself.
+
+#### Usage
+
+```c++
+bool col = snake->checkCollision();
+```
+
+### Set Collidable
+
+```c++
+void setCollidable(bool col);
+```
+Setting collidable to false means that and collision with this node in `checkCollision()` will be ignored.
+
+#### Usage
+
+```c++
+snake->setCollidable(true);
+```
+
+### Get Collidable
+
+```c++
+bool getCollidable();
+```
+Get if the snake node is collidable
+
+#### Usage
+
+```c++
+bool col = snake->getCollidable();
+```
+
+### Destructor
+
+```c++
+~Snake();
+```
+
+#### Usage
+
+```c++
+delete snake;
 ```
 
 ## Implementation
