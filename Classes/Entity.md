@@ -115,7 +115,7 @@ int y = entity->getY();
 ### Set X
 
 ```c++
-int setX();
+void setX();
 ```
 Set the x position of the entity.
 
@@ -128,7 +128,7 @@ entity->setX(4);
 ### Set Y
 
 ```c++
-int setY();
+void setY();
 ```
 Set the y position of the entity.
 
