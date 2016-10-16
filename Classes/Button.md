@@ -106,6 +106,20 @@ if (button->isPressedOnce()) {
 }
 ```
 
+### Delete
+
+```c++
+~Button();
+```
+Delete the button
+
+#### Usage
+
+```c++
+delete button;
+button = NULL;
+```
+
 ## Implementation
 
 ### Header file

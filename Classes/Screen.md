@@ -240,6 +240,20 @@ if (sceen->animationOn()) {
 }
 ```
 
+### Delete
+
+```c++
+~Screen();
+```
+Delete the screen
+
+#### Usage
+
+```c++
+delete screen;
+screen = NULL;
+```
+
 ## Implementation
 
 ### Header file

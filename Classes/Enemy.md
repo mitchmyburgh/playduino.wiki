@@ -71,6 +71,20 @@ Move the enemy. This differs from the `move` function of [Entity](https://github
 enemy->move(-1, 1);
 ```
 
+### Delete
+
+```c++
+~Enemy();
+```
+Delete the enemy
+
+#### Usage
+
+```c++
+delete enemy;
+enemy = NULL;
+```
+
 ## Implementation
 
 ### Header file

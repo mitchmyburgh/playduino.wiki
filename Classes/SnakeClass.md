@@ -178,6 +178,7 @@ bool col = snake->getCollidable();
 
 ```c++
 delete snake;
+snake = NULL;
 ```
 
 ## Implementation

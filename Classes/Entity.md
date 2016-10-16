@@ -138,6 +138,20 @@ Set the y position of the entity.
 entity->setY(4);
 ```
 
+### Delete
+
+```c++
+~Entity();
+```
+Delete the entity
+
+#### Usage
+
+```c++
+delete entity;
+entity = NULL;
+```
+
 ## Implementation
 
 ### Header file

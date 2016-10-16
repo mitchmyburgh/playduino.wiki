@@ -106,6 +106,7 @@ Delete the powerup
 
 ```c++
 delete powerup;
+powerup = NULL;
 ```
 
 ## Implementation
