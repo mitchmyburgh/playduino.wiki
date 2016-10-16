@@ -57,7 +57,7 @@ Creates a new button object connected to the button pin
 #### Usage
 
 ```c++
-Button button = new Button(4);
+Button* button = new Button(4);
 ```
 
 ### Loop

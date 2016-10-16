@@ -1,50 +1,6 @@
 # Powerup Class
 
-## Instance Variables
-
-```c++
-int x; // the x position of the powerup
-int y; // the y position of the powerup
-```
-
-## Methods
-
-### Constructor
-
-```c++
-Powerup(int x_ = 0, int y_ = 0);
-```
-
-Creates a new powerup object at `(x_, y_)`.
-
-### Check Collision
-
-```c++
-bool checkCollision(int checkX, int checkY);
-```
-
-Check collision with Powerup and point.
-
-### Get X
-
-```c++
-int getX();
-```
-Get the x position of the Powerup.
-
-### Get Y
-
-```c++
-int getY();
-```
-Get the y position of the Powerup.
-
-### Delete
-
-```c++
-~Powerup();
-```
-Delete the powerup
+A powerup is a single pixel object that does not move.
 
 ## Usage
 
@@ -73,6 +29,83 @@ void loop() {
     pup = new Powerup((int)floor(random(8)), (int)floor(random(8)));
   }
 }
+```
+
+
+## Instance Variables
+
+```c++
+int x; // the x position of the powerup
+int y; // the y position of the powerup
+```
+
+## Methods
+
+### Constructor
+
+```c++
+Powerup(int x_ = 0, int y_ = 0);
+```
+
+Creates a new powerup object at `(x_, y_)`.
+
+#### Usage
+
+```c++
+Powerup* powerup = new Powerup(5, 4);
+```
+
+### Check Collision
+
+```c++
+bool checkCollision(int checkX, int checkY);
+```
+
+Check collision with Powerup and point.
+
+#### Usage
+
+```c++
+powerup->checkCollision(5, 4);
+```
+
+### Get X
+
+```c++
+int getX();
+```
+Get the x position of the Powerup.
+
+#### Usage
+
+```c++
+int x = powerup->getX();
+```
+
+### Get Y
+
+```c++
+int getY();
+```
+Get the y position of the Powerup.
+
+#### Usage
+
+```c++
+int y = powerup->getY();
+```
+
+### Delete
+
+```c++
+~Powerup();
+```
+Delete the powerup
+
+#### Usage
+
+```c++
+delete powerup;
 ```
 
 ## Implementation

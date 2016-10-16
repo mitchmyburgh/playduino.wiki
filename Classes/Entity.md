@@ -2,69 +2,6 @@
 
 The enity is a single pixel object.
 
-## Instance Variables
-
-```c++
-int x; // the x position of the entity
-int y; // the y position of the entity
-int screenWidth; // the screen width in pixels
-int screenHeight; // the screen height in pixels
-```
-
-## Methods
-
-### Constructor
-
-```c++
-Entity(int x_ = 0, int y_ = 0, int screenWidth_ = 8, int screenHeight_ = 8);
-```
-
-Creates a new entity object at `(x_, y_)` with screen size `screenWidth_ x screenHeight_`.
-
-### Move
-
-```c++
-void move(int moveX = 0, int moveY = 0);
-```
-
-Move the Entity such that its new position is `(x + moveX, y + moveY)`. Wraps around the screen. Relative to current position and takes negative numbers.
-
-### Check Collision
-
-```c++
-bool checkCollision(int checkX, int checkY);
-```
-
-Check collision with Entity and point.
-
-### Get X
-
-```c++
-int getX();
-```
-Get the x position of the entity.
-
-### Get Y
-
-```c++
-int getY();
-```
-Get the y position of the entity.
-
-### Set X
-
-```c++
-int setX();
-```
-Set the x position of the entity.
-
-### Set Y
-
-```c++
-int setY();
-```
-Set the y position of the entity.
-
 ## Usage
 
 The Entity class can be used as follows
@@ -92,6 +29,113 @@ void loop() {
     Serial.println("collision");
   }
 }
+```
+
+
+## Instance Variables
+
+```c++
+int x; // the x position of the entity
+int y; // the y position of the entity
+int screenWidth; // the screen width in pixels
+int screenHeight; // the screen height in pixels
+```
+
+## Methods
+
+### Constructor
+
+```c++
+Entity(int x_ = 0, int y_ = 0, int screenWidth_ = 8, int screenHeight_ = 8);
+```
+
+Creates a new entity object at `(x_, y_)` with screen size `screenWidth_ x screenHeight_`.
+
+#### Usage
+
+```c++
+Entity* entity = new Entity(5, 4);
+```
+
+### Move
+
+```c++
+void move(int moveX = 0, int moveY = 0);
+```
+
+Move the Entity such that its new position is `(x + moveX, y + moveY)`. Wraps around the screen. Relative to current position and takes negative numbers.
+
+#### Usage
+
+```c++
+entity->move(-1, 1);
+```
+
+### Check Collision
+
+```c++
+bool checkCollision(int checkX, int checkY);
+```
+
+Check collision with Entity and point.
+
+#### Usage
+
+```c++
+entity->checkCollision(1, 1);
+```
+
+### Get X
+
+```c++
+int getX();
+```
+Get the x position of the entity.
+
+#### Usage
+
+```c++
+int x = entity->getX();
+```
+
+### Get Y
+
+```c++
+int getY();
+```
+Get the y position of the entity.
+
+#### Usage
+
+```c++
+int y = entity->getY();
+```
+
+
+### Set X
+
+```c++
+int setX();
+```
+Set the x position of the entity.
+
+#### Usage
+
+```c++
+entity->setX(4);
+```
+
+### Set Y
+
+```c++
+int setY();
+```
+Set the y position of the entity.
+
+#### Usage
+
+```c++
+entity->setY(4);
 ```
 
 ## Implementation

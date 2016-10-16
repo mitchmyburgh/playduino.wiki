@@ -2,34 +2,6 @@
 
 The enemy inherits many methods from [Entity](https://github.com/mitchmyburgh/playduino/wiki/Entity). Enemies are one point.
 
-## Instance Variables
-
-```c++
-// The Enemy has the same instance variables as an Entity
-```
-
-## Methods
-
-```c++
-// Enemy has the same methods as Entity
-```
-
-### Constructor
-
-```c++
-Enemy(int x_ = 0, int y_ = 0, int screenWidth_ = 8, int screenHeight_ = 8);
-```
-
-Creates a new enemy object at `(x_, y_)` with screen size `screenWidth_ x screenHeight_`
-
-### Move
-
-```c++
-void move(int moveX = 0, int moveY = 0);
-```
-
-Move the enemy. This differs from the `move` function of [Entity](https://github.com/mitchmyburgh/playduino/wiki/Entity) as it does not wrap around the screen.
-
 ## Usage
 
 The Enemy class can be used as follows
@@ -57,6 +29,46 @@ void loop() {
     Serial.println("collision");
   }
 }
+```
+
+## Instance Variables
+
+```c++
+// The Enemy has the same instance variables as an Entity
+```
+
+## Methods
+
+```c++
+// Enemy has the same methods as Entity
+```
+
+### Constructor
+
+```c++
+Enemy(int x_ = 0, int y_ = 0, int screenWidth_ = 8, int screenHeight_ = 8);
+```
+
+Creates a new enemy object at `(x_, y_)` with screen size `screenWidth_ x screenHeight_`
+
+#### Usage
+
+```c++
+Enemy* enemy = new Enemy(5, 4);
+```
+
+### Move
+
+```c++
+void move(int moveX = 0, int moveY = 0);
+```
+
+Move the enemy. This differs from the `move` function of [Entity](https://github.com/mitchmyburgh/playduino/wiki/Entity) as it does not wrap around the screen.
+
+#### Usage
+
+```c++
+enemy->move(-1, 1);
 ```
 
 ## Implementation
