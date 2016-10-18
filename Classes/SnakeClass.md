@@ -120,12 +120,12 @@ int x = snake->getNext()->getNode()->getX();
 void addNext();
 ```
 
-Add a tail to the current snake node. Preference shoudl be given to using `addNode`.
+Add a tail to the current snake node. Preference should be given to using `addNode`.
 
 #### Usage
 
 ```c++
-int x = snake->getNext()->addNext();
+snake->getNext()->addNext();
 ```
 
 ### Check Collision

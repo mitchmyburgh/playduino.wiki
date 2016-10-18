@@ -22,11 +22,11 @@ In order for this game to work do the following (fill in the code after the `//?
 
 3. Draw the powerup on the screen using the [Screen](https://github.com/mitchmyburgh/playduino/wiki/Screen) class.
 
-4. Reset the [Snake](https://github.com/mitchmyburgh/playduino/wiki/Snake) on collision
+4. Create a new powerup at a random position after the snake has 'eaten' it.
 
 5. Add a node to the snake if it collides with a [Powerup](https://github.com/mitchmyburgh/playduino/wiki/Powerup)
 
-6. Create a new powerup at a random position after the snake has 'eaten' it.
+6. Reset the [Snake](https://github.com/mitchmyburgh/playduino/wiki/Snake) on collision
 
 And are provided with the following skeleton code:
 
