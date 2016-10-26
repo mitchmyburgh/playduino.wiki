@@ -1,6 +1,6 @@
 # Screen Class
 
-Note the screen is zero indexed with the origin in the top left corner.
+Note the screen is zero indexed with the origin in the top left corner, when the buttons are directly in front of the user (i.e. rotating the below image 90 degrees clockwise).
 
 The coordinates of the screen are as follows:
 

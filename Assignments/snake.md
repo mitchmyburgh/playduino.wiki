@@ -10,7 +10,7 @@ The final game can be seen in the following Youtube Video
 Please read the following [Primer](https://github.com/mitchmyburgh/playduino/wiki/Primer) before completing the assignment.
 
 ## Assignment
-The goal of this assignment is build the dropDodge Game, while teaching object instantiation and linked lists.
+The goal of this assignment is build the Snake Game, while teaching object instantiation and linked lists.
 
 You can access the documentation for the classes at [https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation](https://github.com/mitchmyburgh/playduino/wiki/Playduino-Documentation)
 
